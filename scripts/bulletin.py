@@ -215,10 +215,30 @@ def cmd_feeds(args):
 
 # ----------------------------------------------------------------- build
 
+MERMAID_RE = re.compile(r'<pre><code class="language-mermaid">(.*?)</code></pre>', re.S)
+
+# Mermaid renders ```mermaid blocks (e.g. xychart-beta charts) in the browser. The series
+# palette matches the .chart-key legend colours in style.css, for light and dark mode.
+MERMAID_JS = """<script type="module">
+import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs";
+const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+const palette = dark ? "#338ced,#e76624,#00a888,#d28e05,#e24d8b,#0aac23,#9887ef,#eb6263"
+                     : "#257de0,#f47230,#00b894,#f2a600,#ee7fac,#008a17,#6a4ce2,#ec4647";
+const ink = dark ? "#e8e6e1" : "#1d1c1a", muted = dark ? "#9a968d" : "#6b675f";
+mermaid.initialize({startOnLoad: true, theme: "base",
+  themeVariables: {xyChart: {plotColorPalette: palette, backgroundColor: "transparent",
+    titleColor: ink, xAxisLabelColor: muted, yAxisLabelColor: muted, xAxisTitleColor: muted,
+    yAxisTitleColor: muted, xAxisLineColor: muted, yAxisLineColor: muted,
+    xAxisTickColor: muted, yAxisTickColor: muted}},
+  xyChart: {width: 720, height: 420}});
+</script>"""
+
+
 def render_md(text):
     import markdown
-    return markdown.markdown(
+    out = markdown.markdown(
         text, extensions=["extra", "sane_lists", "smarty"], output_format="html5")
+    return MERMAID_RE.sub(r'<pre class="mermaid">\1</pre>', out)
 
 
 def fmt_date(d):
@@ -235,6 +255,7 @@ def page(title, body, depth, generated):
 <meta name="robots" content="noindex, nofollow">
 <title>{html.escape(title)}</title>
 <link rel="stylesheet" href="{rel}style.css">
+{MERMAID_JS if 'class="mermaid"' in body else ""}
 </head>
 <body>
 <header class="site">
