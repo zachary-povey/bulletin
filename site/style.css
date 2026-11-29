@@ -47,3 +47,14 @@ h1.topic-title, h2.topic-title { margin-top: 1rem; }
 code { font-size: 0.88em; }
 footer { padding-top: 16px; padding-bottom: 40px; border-top: 1px solid var(--rule); margin-top: 24px; }
 @media (max-width: 480px) { body { font-size: 16px; } article.update { padding: 2px 14px 12px; } }
+/* Charts: Mermaid blocks and the legend line written by scripts/jobs_data.py. */
+pre.mermaid { background: none; margin: 1rem 0 0.4rem; text-align: center; overflow-x: auto; }
+pre.mermaid svg { max-width: 100%; height: auto; }
+.chart-key { display: inline-block; margin: 0 14px 4px 0; font: 0.82rem/1.4 system-ui, sans-serif; color: var(--muted); }
+.chart-key::before { content: ""; display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 6px; background: var(--k); }
+.k1 { --k: #257de0; } .k2 { --k: #f47230; } .k3 { --k: #00b894; } .k4 { --k: #f2a600; }
+.k5 { --k: #ee7fac; } .k6 { --k: #008a17; } .k7 { --k: #6a4ce2; } .k8 { --k: #ec4647; }
+@media (prefers-color-scheme: dark) {
+  .k1 { --k: #338ced; } .k2 { --k: #e76624; } .k3 { --k: #00a888; } .k4 { --k: #d28e05; }
+  .k5 { --k: #e24d8b; } .k6 { --k: #0aac23; } .k7 { --k: #9887ef; } .k8 { --k: #eb6263; }
+}
